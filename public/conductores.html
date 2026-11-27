@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conductores – Larrey NEMT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid px-3 px-md-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+      <i class="bi bi-ambulance fs-5"></i> Larrey NEMT
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="usuarios.html"><i class="bi bi-people"></i> Usuarios</a></li>
+        <li class="nav-item"><a class="nav-link active" href="conductores.html"><i class="bi bi-person-badge"></i> Conductores</a></li>
+        <li class="nav-item"><a class="nav-link" href="hospitales.html"><i class="bi bi-hospital"></i> Hospitales</a></li>
+        <li class="nav-item"><a class="nav-link" href="viajes.html"><i class="bi bi-geo-alt"></i> Viajes</a></li>
+        <li class="nav-item"><a class="nav-link" href="sos.html"><i class="bi bi-exclamation-octagon"></i> SOS</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-person-badge-fill me-2"></i>Gestión de Conductores</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item active">Conductores</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="page-wrapper">
+<div class="container my-4">
+  <div class="row g-4">
+
+    <div class="col-lg-4 fade-up">
+      <div class="panel">
+        <div class="panel-header">
+          <i class="bi bi-person-plus-fill text-success"></i>
+          <h2>Registrar Conductor</h2>
+        </div>
+        <div class="panel-body">
+          <form id="createDriverForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Nombre completo *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" name="nombre" placeholder="Ej: Juan Pérez" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">N° de Licencia *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                <input type="text" class="form-control" name="licencia" placeholder="Ej: B2-123456" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Teléfono *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                <input type="tel" class="form-control" name="telefono" placeholder="+54 11 1234-5678" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Vehículo</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-truck"></i></span>
+                <input type="text" class="form-control" name="vehiculo" placeholder="Ej: Ford Transit 2022">
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Estado</label>
+              <select class="form-select" name="estado">
+                <option value="disponible">Disponible</option>
+                <option value="ocupado">Ocupado</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary-custom w-100" data-label="Registrar Conductor">
+              <i class="bi bi-plus-circle me-1"></i> Registrar Conductor
+            </button>
+            <div id="form-msg" class="mt-2"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 fade-up fade-up-delay-1">
+      <div class="panel">
+        <div class="panel-header d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-table text-success"></i>
+            <h2>Listado de Conductores</h2>
+          </div>
+          <button class="btn btn-sm btn-outline-secondary" onclick="loadConductores()">
+            <i class="bi bi-arrow-clockwise"></i> Actualizar
+          </button>
+        </div>
+        <div class="panel-body p-0">
+          <div id="driverTable" class="p-3"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<footer><i class="bi bi-ambulance"></i> Larrey NEMT &copy; 2026</footer>
+<div id="api-status" class="api-status chk">⌛ Verificando...</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function loadConductores() {
+    loadTable('/conductores', 'driverTable',
+      [['#','id'],['Nombre','nombre'],['Licencia','licencia'],['Teléfono','telefono'],['Vehículo','vehiculo']],
+      c => {
+        const e = c.estado || 'disponible';
+        return `<span class="badge-status ${e}">${e.charAt(0).toUpperCase()+e.slice(1)}</span>`;
+      }
+    );
+  }
+  loadConductores();
+
+  document.getElementById('createDriverForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this));
+    postData('/conductores', data, 'form-msg', this, loadConductores);
+  });
+</script>
+</body>
+</html>
