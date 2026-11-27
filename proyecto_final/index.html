@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larrey NEMT – Panel Principal</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid px-3 px-md-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-ambulance fs-5"></i> Larrey NEMT
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door"></i> Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="public/usuarios.html"><i class="bi bi-people"></i> Usuarios</a></li>
+        <li class="nav-item"><a class="nav-link" href="public/conductores.html"><i class="bi bi-person-badge"></i> Conductores</a></li>
+        <li class="nav-item"><a class="nav-link" href="public/hospitales.html"><i class="bi bi-hospital"></i> Hospitales</a></li>
+        <li class="nav-item"><a class="nav-link" href="public/viajes.html"><i class="bi bi-geo-alt"></i> Viajes</a></li>
+        <li class="nav-item"><a class="nav-link" href="public/sos.html"><i class="bi bi-exclamation-octagon"></i> SOS</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero-banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8 fade-up">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <i class="bi bi-ambulance fs-2"></i>
+          <span class="badge bg-white text-primary fw-bold px-3 py-1">Sistema de Gestión</span>
+        </div>
+        <h1 class="hero-title mb-2">Larrey NEMT</h1>
+        <p class="hero-sub mb-4">Plataforma de transporte médico no emergencial. Gestión integral de usuarios, conductores, hospitales y viajes.</p>
+        <a href="public/viajes.html" class="btn btn-light fw-bold me-2">
+          <i class="bi bi-plus-circle"></i> Nuevo Viaje
+        </a>
+        <a href="public/sos.html" class="btn btn-danger fw-bold">
+          <i class="bi bi-exclamation-octagon"></i> SOS
+        </a>
+      </div>
+      <div class="col-md-4 d-none d-md-flex justify-content-center fade-up fade-up-delay-2">
+        <i class="bi bi-ambulance" style="font-size: 8rem; opacity:.15;"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STATS ===== -->
+<div class="container my-4">
+  <div class="row g-3">
+    <div class="col-6 col-md-3 fade-up fade-up-delay-1">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#dbeafe; color:#1d4ed8;"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="stat-value" id="stat-usuarios">—</div>
+          <div class="stat-label">Usuarios</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 fade-up fade-up-delay-2">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#d1fae5; color:#065f46;"><i class="bi bi-person-badge-fill"></i></div>
+        <div>
+          <div class="stat-value" id="stat-conductores">—</div>
+          <div class="stat-label">Conductores</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 fade-up fade-up-delay-3">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fce7f3; color:#9d174d;"><i class="bi bi-hospital-fill"></i></div>
+        <div>
+          <div class="stat-value" id="stat-hospitales">—</div>
+          <div class="stat-label">Hospitales</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 fade-up fade-up-delay-4">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fef3c7; color:#92400e;"><i class="bi bi-geo-alt-fill"></i></div>
+        <div>
+          <div class="stat-value" id="stat-viajes">—</div>
+          <div class="stat-label">Viajes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODULE CARDS ===== -->
+  <h2 class="fw-bold mt-5 mb-3" style="color:var(--primary);">Módulos del Sistema</h2>
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-4 fade-up fade-up-delay-1">
+      <a href="public/usuarios.html" class="module-card text-decoration-none">
+        <div class="card-icon" style="color:#1d4ed8;">👤</div>
+        <div class="card-body">
+          <h5>Usuarios</h5>
+          <p>Registrar y gestionar pacientes y usuarios del sistema.</p>
+          <div class="card-footer-link">Ir a Usuarios <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 fade-up fade-up-delay-2">
+      <a href="public/conductores.html" class="module-card text-decoration-none">
+        <div class="card-icon" style="color:#065f46;">🚗</div>
+        <div class="card-body">
+          <h5>Conductores</h5>
+          <p>Alta y baja de conductores, turnos recurrentes y disponibilidad.</p>
+          <div class="card-footer-link">Ir a Conductores <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 fade-up fade-up-delay-3">
+      <a href="public/hospitales.html" class="module-card text-decoration-none">
+        <div class="card-icon" style="color:#9d174d;">🏥</div>
+        <div class="card-body">
+          <h5>Hospitales</h5>
+          <p>Ver, agregar y actualizar hospitales y centros médicos.</p>
+          <div class="card-footer-link">Ir a Hospitales <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 fade-up fade-up-delay-4">
+      <a href="public/viajes.html" class="module-card text-decoration-none">
+        <div class="card-icon" style="color:#92400e;">🗺️</div>
+        <div class="card-body">
+          <h5>Viajes</h5>
+          <p>Solicitar, hacer seguimiento y calificar viajes médicos.</p>
+          <div class="card-footer-link">Ir a Viajes <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+    <div class="col-sm-6 col-lg-4 fade-up fade-up-delay-5">
+      <a href="public/sos.html" class="module-card text-decoration-none">
+        <div class="card-icon" style="color:#b91c1c;">🆘</div>
+        <div class="card-body">
+          <h5>Alertas SOS</h5>
+          <p>Enviar alertas de emergencia y ver el historial de alertas.</p>
+          <div class="card-footer-link">Ir a SOS <i class="bi bi-arrow-right"></i></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <i class="bi bi-ambulance"></i> &nbsp;Larrey NEMT &copy; 2026 – Sistema de Transporte Médico
+</footer>
+
+<!-- API Status pill -->
+<div id="api-status" class="api-status chk">⌛ Verificando...</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API = 'api/index.php?route=';
+
+  function loadStat(route, elemId) {
+    fetch(API + encodeURIComponent(route))
+      .then(r => r.json())
+      .then(d => {
+        const items = Array.isArray(d) ? d : (d.data || []);
+        document.getElementById(elemId).textContent = items.length;
+      })
+      .catch(() => { document.getElementById(elemId).textContent = '?'; });
+  }
+
+  // API status
+  const st = document.getElementById('api-status');
+  fetch(API + encodeURIComponent('/health'))
+    .then(r => r.json())
+    .then(() => { st.textContent = '🟢 API activa'; st.className = 'api-status ok'; })
+    .catch(() => { st.textContent = '🔴 Sin conexión'; st.className = 'api-status err'; });
+
+  loadStat('/usuarios',    'stat-usuarios');
+  loadStat('/conductores', 'stat-conductores');
+  loadStat('/hospitales',  'stat-hospitales');
+  loadStat('/viajes',      'stat-viajes');
+</script>
+</body>
+</html>

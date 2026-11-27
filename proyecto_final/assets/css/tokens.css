@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Larrey NEMT ("Adaptado") - Design Tokens & Accesibilidad
+   Decisiones de accesibilidad:
+   1. Paleta de alto contraste (ratio >= 7:1 en textos principales, >= 4.5:1 en etiquetas).
+   2. Escala tipográfica base generosa (17px base, escalable en Modo Texto XL a 21px).
+   3. Áreas táctiles mínimas de 48px-60px para personas mayores con baja precisión motriz.
+   ========================================================================== */
+
+:root {
+  /* Tipografía legible sin adornos */
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+
+  /* Colores base (alto contraste sobre fondo claro) */
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Marca app anfitriona (MoviApp) + Categoría Adaptado */
+  --brand-primary: #0b57d0;
+  --brand-primary-hover: #0842a0;
+  --brand-primary-soft: #e8f0fe;
+
+  --adaptado-primary: #0f766e;
+  --adaptado-primary-hover: #115e59;
+  --adaptado-soft: #ccfbf1;
+  --adaptado-border: #0d9488;
+
+  /* Estados semánticos */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning-text: #78350f;
+  --warning-bg: #fef3c7;
+  --warning-border: #d97706;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-soft: #fee2e2;
+
+  /* Bordes y sombras limpias */
+  --border-color: #cbd5e1;
+  --border-strong: #64748b;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --focus-ring: 0 0 0 4px rgba(11, 87, 208, 0.35);
+
+  /* Dimensiones accesibles (tamaño de botones >= 48px) */
+  --tap-min: 48px;
+  --tap-lg: 58px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Tamaño de fuente base */
+  --text-xs: 0.875rem;   /* 14px */
+  --text-sm: 0.95rem;    /* 15.2px */
+  --text-base: 1.0625rem;/* 17px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 1.85rem;   /* 29.6px */
+}
+
+/* Modo Texto XL para personas mayores con baja visión */
+body.mode-xl {
+  --text-xs: 1rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.28rem;
+  --text-lg: 1.5rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.15rem;
+  --tap-min: 56px;
+  --tap-lg: 68px;
+}
+
+/* Modo Alto Contraste (WCAG AAA reforzado) */
+body.mode-high-contrast {
+  --bg-app: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-subtle: #141414;
+  --bg-muted: #262626;
+  --text-primary: #ffffff;
+  --text-secondary: #f1f5f9;
+  --text-muted: #e2e8f0;
+  --brand-primary: #38bdf8;
+  --brand-primary-hover: #7dd3fc;
+  --brand-primary-soft: #0c4a6e;
+  --adaptado-primary: #2dd4bf;
+  --adaptado-primary-hover: #5eead4;
+  --adaptado-soft: #134e4a;
+  --adaptado-border: #2dd4bf;
+  --warning-text: #fef08a;
+  --warning-bg: #422006;
+  --warning-border: #facc15;
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+  --danger-soft: #450a0a;
+  --success: #4ade80;
+  --success-soft: #052e16;
+  --border-color: #ffffff;
+  --border-strong: #ffffff;
+  --focus-ring: 0 0 0 4px #facc15;
+}
+
+/* Respeto por preferencia del sistema operativo de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
